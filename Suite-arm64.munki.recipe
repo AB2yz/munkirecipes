@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Description</key>
+    <string>Downloads the Apple Silicon Suite installer package and imports it into Munki.</string>
+    <key>Identifier</key>
+    <string>com.github.adambutterworth.munki.Suite-arm64</string>
+    <key>Input</key>
+    <dict>
+        <key>ARCHITECTURE</key>
+        <string>arm64</string>
+        <key>MUNKI_REPO_SUBDIR</key>
+        <string>apps/Suite</string>
+        <key>NAME</key>
+        <string>Suite</string>
+        <key>PKG_FILENAME</key>
+        <string>suite-installer-osx-arm64-%version%.pkg</string>
+        <key>pkginfo</key>
+        <dict>
+            <key>arch</key>
+            <string>arm64</string>
+            <key>catalogs</key>
+            <array>
+                <string>Curious</string>
+            </array>
+            <key>category</key>
+            <string>File Server</string>
+            <key>description</key>
+            <string>Suite for Mac with M-Chip</string>
+            <key>developer</key>
+            <string>Suite Studios</string>
+            <key>display_name</key>
+            <string>Suite</string>
+            <key>icon_name</key>
+            <string>Suite.png</string>
+            <key>minimum_os_version</key>
+            <string>11.0</string>
+            <key>name</key>
+            <string>Suite</string>
+            <key>unattended_install</key>
+            <true/>
+            <key>unattended_uninstall</key>
+            <false/>
+            <key>uninstall_method</key>
+            <string>removepackages</string>
+            <key>uninstallable</key>
+            <true/>
+        </dict>
+    </dict>
+    <key>MinimumVersion</key>
+    <string>2.3</string>
+    <key>ParentRecipe</key>
+    <string>com.github.adambutterworth.download.Suite</string>
+    <key>Process</key>
+    <array>
+        <dict>
+            <key>Processor</key>
+            <string>URLDownloader</string>
+            <key>Arguments</key>
+            <dict>
+                <key>filename</key>
+                <string>%PKG_FILENAME%</string>
+            </dict>
+        </dict>
+        <dict>
+            <key>Processor</key>
+            <string>MunkiImporter</string>
+            <key>Arguments</key>
+            <dict>
+                <key>pkg_path</key>
+                <string>%pathname%</string>
+                <key>repo_subdirectory</key>
+                <string>%MUNKI_REPO_SUBDIR%</string>
+            </dict>
+        </dict>
+    </array>
+</dict>
+</plist>
