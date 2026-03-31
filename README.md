@@ -57,6 +57,27 @@ autopkg run -v Suite-arm64.munki.recipe.override MUNKI_REPO=/Users/Shared/munki_
 autopkg run -v Suite-x64.munki.recipe.override MUNKI_REPO=/Users/Shared/munki_repo
 ```
 
+## Recipe generator
+
+A reusable generator script is included at:
+
+- `scripts/new_flat_pkg_recipe.py`
+
+Run it from the repo root and follow the prompts:
+
+```bash
+python3 scripts/new_flat_pkg_recipe.py
+```
+
+It will:
+
+- create a new recipe folder for an app
+- generate flat-pkg download, munki, and override recipes
+- validate the plists
+- stage the files in git
+- create a commit automatically if you confirm
+- ask before pushing to GitHub
+
 ## Notes
 
 Defaults currently aligned to your existing pkginfo style:
