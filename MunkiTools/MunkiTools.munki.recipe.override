@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Identifier</key>
+    <string>com.github.adambutterworth.munki.MunkiTools.override</string>
+    <key>ParentRecipe</key>
+    <string>com.github.adambutterworth.munki.MunkiTools</string>
+    <key>Input</key>
+    <dict>
+        <key>MUNKI_REPO_SUBDIR</key>
+        <string>apps/MunkiTools</string>
+    </dict>
+</dict>
+</plist>
